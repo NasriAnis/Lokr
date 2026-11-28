@@ -45,13 +45,6 @@ Branch names should follow the same prefix convention as commits: fix/, feat/, d
    make
    ```
 
-Or Recommended way :
-   ```sh
-mkdir build && cd build
-cmake ..
-cmake --build .
-   ```
-
 ---
 
 ## How to Contribute
