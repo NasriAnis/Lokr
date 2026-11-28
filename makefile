@@ -1,8 +1,8 @@
 .PHONY: all gui clean
 
 CC      := gcc
-CFLAGS  := -Wall -Wextra -Iinclude -Ideps
-DIRS := src src/auth src/crypto src/init src/misc src/vault gui cli gui/windows
+CFLAGS  := -Wall -Wextra -Iinclude -Ideps -Isrc
+DIRS    := src src/auth src/crypto src/init src/misc src/vault gui cli gui/windows
 SRCS    := $(foreach dir,$(DIRS),$(wildcard $(dir)/*.c))
 OBJS    := $(SRCS:.c=.o)
 TARGET  := lokr
@@ -13,14 +13,12 @@ GTK4_CFLAGS := $(shell pkg-config --cflags gtk4)
 GTK4_LIBS   := $(shell pkg-config --libs gtk4)
 
 # CLI-only sources (no gui/)
-CLI_DIRS := src src/auth src/crypto src/init src/misc src/vault cli cli/features
-# CLI_DIRS := src cli cli/features
+CLI_DIRS := src src/auth src/crypto src/init src/misc src/vault src/ui/cli src/ui/cli/features
 CLI_SRCS := $(foreach dir,$(CLI_DIRS),$(wildcard $(dir)/*.c))
 CLI_OBJS := $(CLI_SRCS:.c=.o)
 
 # GUI sources (no cli/)
-GUI_DIRS := src src/auth src/crypto src/init src/misc src/vault gui gui/windows gui/features
-# GUI_DIRS := src gui gui/windows gui/features
+GUI_DIRS := src src/auth src/crypto src/init src/misc src/vault src/ui/gui src/ui/gui/windows src/ui/gui/features
 GUI_SRCS := $(foreach dir,$(GUI_DIRS),$(wildcard $(dir)/*.c))
 GUI_OBJS := $(GUI_SRCS:.c=.o)
 
